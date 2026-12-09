@@ -20,7 +20,10 @@ def index(db, novel, path, spec, digest, collection, force=False):
 	cfg = config.fingerprint(spec, digest)
 	old = db.execute('SELECT * FROM archivo WHERE id=?', (ident,)).fetchone()
 	if old and not force and old['hash'] == hash_value and old['config_hash'] == cfg:
-		return 'omitido', old['fragmentos']
+		stored = collection.get(where={'revision': old['revision']}, include=[])
+		if len(stored['ids']) == old['fragmentos']:
+			return 'omitido', old['fragmentos']
+		print(f'Advertencia: índice incompleto para {path.name}; reconstruyendo.')
 	parsed = sections(path, spec)
 	revision = uuid.uuid4().hex
 	count = 0
@@ -42,6 +45,9 @@ def index(db, novel, path, spec, digest, collection, force=False):
 		flush()
 		if not count or file_hash(path) != hash_value:
 			raise ValueError('Archivo vacío o modificado durante indexación')
+		stored = collection.get(where={'revision': revision}, include=[])
+		if len(stored['ids']) != count:
+			raise ValueError(f'ChromaDB contiene {len(stored["ids"])} de {count} fragmentos esperados')
 		with db:
 			db.execute('''INSERT INTO archivo(id,novela_id,ruta,hash,config_hash,revision,modelo_digest,fragmentos) VALUES(?,?,?,?,?,?,?,?)
 			 ON CONFLICT(id) DO UPDATE SET hash=excluded.hash,config_hash=excluded.config_hash,revision=excluded.revision,modelo_digest=excluded.modelo_digest,fragmentos=excluded.fragmentos,actualizado=CURRENT_TIMESTAMP''', (ident,novel['id'],spec['ruta'],hash_value,cfg,revision,digest,count))

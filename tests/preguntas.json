@@ -1,0 +1,7 @@
+[
+ {"pregunta":"¿De qué material era el mapa?","referencias_esperadas":[{"capitulo_global":1}],"espera_abstencion":false},
+ {"pregunta":"¿Quién vendió la brújula a Lina?","referencias_esperadas":[{"capitulo_global":2}],"espera_abstencion":false},
+ {"pregunta":"¿Adónde llegaron Lina y Omar?","referencias_esperadas":[{"capitulo_global":3}],"espera_abstencion":false},
+ {"pregunta":"¿Qué automóvil conducía Lina?","espera_abstencion":true},
+ {"pregunta":"¿Cuál es la capital de Japón?","espera_abstencion":true}
+]

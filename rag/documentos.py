@@ -3,11 +3,12 @@ from dataclasses import dataclass
 from pathlib import Path
 import re
 from .config import CHAPTER_PATTERN
+from .numeracion import chapter_number
 
 
 @dataclass
 class Section:
-	chapter: int | None
+	chapter: int | float | None
 	title: str
 	parts: list[tuple[int | None, str]]
 
@@ -41,7 +42,7 @@ def sections(path, spec):
 					buf = []
 				if current.parts or current.chapter is not None:
 					out.append(current)
-				current = Section(int(match.group(1)), line.strip(), [])
+				current = Section(chapter_number(match.group(1)), line.strip(), [])
 			else:
 				buf.append(line)
 		if buf:
@@ -49,11 +50,12 @@ def sections(path, spec):
 	if current.parts or current.chapter is not None:
 		out.append(current)
 	numbers = [s.chapter for s in out if s.chapter is not None]
+
 	if len(numbers) != len(set(numbers)) or numbers != sorted(numbers):
-		raise ValueError(f'{path.name}: capítulos repetidos o fuera de orden; revisar índice/patrón.')
+		raise ValueError(f'{path.name}: capítulos repetidos o fuera de orden; revisar índice/patrón. Detectados: {numbers}.')
 	if 'capitulo_desde' in spec:
 		expected = list(range(spec['capitulo_desde'], spec['capitulo_hasta'] + 1))
-		if numbers != expected:
+		if [n for n in numbers if isinstance(n, int)] != expected or any(n < expected[0] or n > expected[-1] for n in numbers):
 			raise ValueError(f'{path.name}: esperado {expected[0]}–{expected[-1]}, detectados {numbers}. Ajusta el patrón.')
 	if spec.get('exigir_capitulos') and not numbers:
 		raise ValueError(f'{path.name}: no se detectaron capítulos.')

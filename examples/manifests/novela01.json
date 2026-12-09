@@ -1,0 +1,129 @@
+{
+  "archivos": [
+    {
+      "ruta": "volumen_01.pdf",
+      "volumen": 1,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_02.pdf",
+      "volumen": 2,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_03.pdf",
+      "volumen": 3,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_04.pdf",
+      "volumen": 4,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_05.pdf",
+      "volumen": 5,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_06.pdf",
+      "volumen": 6,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_07.pdf",
+      "volumen": 7,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_08.pdf",
+      "volumen": 8,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_09.pdf",
+      "volumen": 9,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_10.pdf",
+      "volumen": 10,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_11.pdf",
+      "volumen": 11,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_12.pdf",
+      "volumen": 12,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_13.pdf",
+      "volumen": 13,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_14.pdf",
+      "volumen": 14,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_15.pdf",
+      "volumen": 15,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_16.pdf",
+      "volumen": 16,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_17.pdf",
+      "volumen": 17,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_18.pdf",
+      "volumen": 18,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_19.pdf",
+      "volumen": 19,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_20.pdf",
+      "volumen": 20,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_21.pdf",
+      "volumen": 21,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_22.pdf",
+      "volumen": 22,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_23.pdf",
+      "volumen": 23,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_24.pdf",
+      "volumen": 24,
+      "exigir_capitulos": false
+    },
+    {
+      "ruta": "volumen_25.pdf",
+      "volumen": 25,
+      "exigir_capitulos": false
+    }
+  ]
+}

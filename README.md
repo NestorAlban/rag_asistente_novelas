@@ -33,18 +33,75 @@ python cli.py evaluar --novela demo --archivo tests/preguntas.json
 
 La prueba de spoilers debería abstenerse, pero la generación no es una garantía matemática. Las fuentes sí quedan restringidas al filtro. Las preguntas de prueba pertenecen únicamente a la historia ficticia incluida.
 
-## Tus tres novelas
+## Biblioteca real: registro y carga
+
+Ejecuta desde la raíz del proyecto, con tu entorno virtual activo. Se usan IDs estables, sin espacios; los nombres visibles pueden contener espacios. `registrar` crea las carpetas si no existen.
 
 ```bash
-python cli.py registrar --id novela01 --nombre "Novela 1"
-python cli.py registrar --id novela02 --nombre "Novela 2"
-python cli.py registrar --id novela03 --nombre "Novela 3"
-Copy-Item examples/manifests/novela01.json data/documentos/novela01/manifest.json
-Copy-Item examples/manifests/novela02.json data/documentos/novela02/manifest.json
-Copy-Item examples/manifests/novela03.json data/documentos/novela03/manifest.json
+python cli.py registrar --id dxd --nombre "HighSchool DxD"
+python cli.py registrar --id slr --nombre "Second Life Ranker"
+python cli.py registrar --id tbate --nombre "The Beginning After the End"
 ```
 
-Copia los archivos reales a las carpetas respectivas. Los manifiestos son plantillas: cambia nombres, extensiones y metadatos para coincidir con tus archivos. El manifiesto puede empezar con un solo archivo; añade los demás después. Si no hay manifiesto se descubren PDF/TXT recursivamente, sin inferir volumen ni numeración global de los nombres. Un manifiesto explícito tiene precedencia. Los archivos ausentes generan error de indexación; no se borran revisiones anteriores automáticamente.
+Copia tus PDF originales (sin renombrarlos) así:
+
+```text
+data/documentos/
+  dxd/
+    HighSchool DXD Volumen 02.pdf
+    HighSchool DxD Volumen 12.5.pdf
+    HighSchool DxD Volumen 20.pdf
+  slr/
+    Second Life Ranker Capítulos del 01 al 100.pdf
+    Second Life Ranker Capítulos del 101 al 200.pdf
+    Second Life Ranker Capítulos del 501 al 600.pdf
+    Second Life Ranker Capítulos del 701 al 800 Final.pdf
+  tbate/
+    The Beginning After the End vol 1.pdf
+    The Beginning After the End vol 5.pdf
+    The Beginning After the End vol 8.5 libro extra.pdf
+    The Beginning After the End vol 12.pdf
+```
+
+Si el último archivo realmente carece de extensión, verifica que sea PDF antes de agregar `.pdf` (Windows puede ocultar extensiones). Puedes usar carpetas externas con `registrar --carpeta "D:/Biblioteca/Novela"`. No copies documentos a `vector_db`.
+
+```bash
+python cli.py preparar-manifest --novela dxd --modo volumen
+python cli.py preparar-manifest --novela slr --modo rango
+python cli.py preparar-manifest --novela tbate --modo volumen
+```
+
+Cada comando crea `manifest.json` en la carpeta registrada usando los nombres reales. Acepta mayúsculas/minúsculas y volúmenes decimales. El modo rango reconoce los rangos indicados en los nombres y exige que los capítulos internos coincidan exactamente. Rechaza rangos superpuestos y avisa si existen huecos. No comprueba que se hayan incluido todos los 800 capítulos: revisa que los extremos sean 1 y 800. El modo volumen no inventa numeración global y permite capítulos no detectados. Si los encabezados son incorrectos o repetidos, ajusta el patrón antes de indexar. Los PDF y TXT sin nombre reconocible provocan error para evitar omisiones silenciosas. Un manifiesto existente no se sobreescribe salvo `--forzar`, que reemplaza también ajustes manuales. Para agregar archivos, edita el manifiesto o regénéralo y conserva tus ajustes.
+
+Primero inspecciona y prueba un archivo por novela:
+
+```bash
+python cli.py inspeccionar --novela dxd --archivo "data/documentos/dxd/HighSchool DXD Volumen 02.pdf"
+python cli.py inspeccionar --novela slr --archivo "data/documentos/slr/Second Life Ranker Capítulos del 01 al 100.pdf"
+python cli.py inspeccionar --novela tbate --archivo "data/documentos/tbate/The Beginning After the End vol 1.pdf"
+python cli.py indexar --novela dxd --archivo "data/documentos/dxd/HighSchool DXD Volumen 02.pdf"
+python cli.py indexar --novela slr --archivo "data/documentos/slr/Second Life Ranker Capítulos del 01 al 100.pdf"
+python cli.py indexar --novela tbate --archivo "data/documentos/tbate/The Beginning After the End vol 1.pdf"
+```
+
+Si la inspección falla, no fuerces la indexación: revisa la extracción PDF, el índice duplicado o `patron_capitulo`. Si las pruebas de recuperación son adecuadas, indexa el resto:
+
+```bash
+python cli.py indexar --novela dxd
+python cli.py indexar --novela slr
+python cli.py indexar --novela tbate
+python cli.py estado --novela slr
+python cli.py preguntar --novela dxd --volumen 12.5 --texto "¿Qué eventos se describen en este volumen?"
+python cli.py preguntar --novela slr --hasta-capitulo 100 --texto "¿Qué se sabe del protagonista?"
+python cli.py preguntar --novela tbate --texto "¿Cómo funciona la magia?"
+python cli.py preguntar --novelas dxd tbate --texto "¿En qué se diferencian sus sistemas de poder?"
+```
+
+La consulta solo cubre archivos indexados; un filtro por volumen no cargado puede devolver cero fragmentos. `--archivo` de inspección/indexación es una ruta desde la raíz (o absoluta), mientras que `eliminar --archivo` exige la ruta relativa a la carpeta de la novela. Los filtros de capítulo usan exclusivamente numeración global; en DxD y TBATE no la suponemos. SQLite admite valores reales en columnas con afinidad INTEGER y ChromaDB admite metadatos numéricos; no se requiere migración del catálogo para 12.5 u 8.5. Los registros anteriores se conservan. No se requiere reindexar la demo por este parche.
+
+### Reutilizar con otras novelas
+
+Registra un ID nuevo y una carpeta, usa el modo de manifiesto que corresponda o redacta `manifest.json` manualmente si el nombre no indica volumen/rango. Sin manifiesto se descubren PDF/TXT recursivamente, sin inferir volumen ni numeración global. Las plantillas anteriores de `examples/manifests` siguen siendo válidas. Los archivos ausentes no se eliminan automáticamente del índice.
 
 Ejemplo de archivo con 100 capítulos:
 
@@ -81,6 +138,21 @@ python cli.py eliminar --novela novela02 --archivo capitulos_001_100.txt --confi
 
 `chat` realiza consultas independientes (sin historial en el prompt). `eliminar` usa ruta relativa al catálogo, no borra el original; si el archivo sigue en el manifiesto, una actualización lo indexará nuevamente. `--forzar` reindexa incluso sin cambios. `--manifest` permite usar una plantilla externa. Para que `actualizar` la reutilice automáticamente, cópiala como `manifest.json` dentro de la carpeta registrada. No hay eliminación automática por archivo ausente. `--top-k` se aplica por novela; el contexto tiene un presupuesto compartido. `--modelo` cambia solo el generador. Los resultados de preguntas y evaluaciones se guardan en JSON en `data/resultados` o `--salida`.
 
+## Depuración en VS Code
+
+El archivo `.vscode/launch.json` incluye configuraciones generales con inputs reutilizables. Selecciona el intérprete de tu `venv` con Python: Select Interpreter y usa F5. Elige un ID (`demo`, `dxd`, `slr`, `tbate` o cualquier otro registrado). Introduce textos y rutas sin comillas adicionales; cada argumento del array ya es independiente. El modo CLI personalizado usa `pickArgs`. No se fija una ruta de intérprete para mantener portabilidad.
+
+| Configuraciones | Uso                                                       |
+| --------------- | --------------------------------------------------------- |
+| 00–03           | CLI libre, registro, catálogo y manifiesto                |
+| 04–08           | Inspección e indexación total o individual, actualización |
+| 09–11           | Estado, documentos y diagnóstico                          |
+| 12–17           | Búsqueda, generación, filtros y comparación               |
+| 18–20           | Chat, evaluación y pruebas unitarias                      |
+| 21              | Reindexación forzada de un archivo                        |
+
+Los valores por defecto corresponden a la demo; cambia los inputs al usar otra novela. Para evaluar una novela real, crea un JSON propio copiando el esquema de `tests/preguntas.json`. No se incluye una configuración destructiva de eliminación; usa CLI personalizado con confirmación explícita. Para consultas con parámetros adicionales usa la CLI libre o combina flags en terminal. `diagnosticar` puede ser lento con muchos archivos, pues consulta embeddings por archivo; úsalo ante inconsistencias, no como requisito de cada consulta.
+
 ## Diseño y decisiones
 
 - `rag/config.py`: parámetros editables; 333 palabras, overlap 50, lotes 16, top-k 5, contexto 8192. 333 palabras ≈500 tokens para el supuesto de 1.5 tokens/palabra; no es tokenización exacta. El chunking no cruza capítulos y conserva las páginas, pero no intenta respetar todos los límites de párrafo. No apropiado sin ajustes para idiomas sin espacios. Ollama rechaza embeddings truncados. El presupuesto del generador se aproxima por bytes, no es garantía de no truncamiento.
@@ -106,3 +178,9 @@ Pruebas unitarias locales con SQLite y un doble de prueba para Chroma/Ollama, si
 Fuera de esta versión: búsqueda híbrida, reranking, resúmenes jerárquicos, grafos, interfaz web, EPUB/OCR, sincronización concurrente y evaluación automática de fidelidad. Consultas que abarcan toda una saga pueden requerir varias recuperaciones y no quedan resueltas de forma exhaustiva por top-k.
 
 Referencias de API: https://cookbook.chromadb.dev/core/collections/ y https://github.com/ollama/ollama/blob/main/docs/api.md .
+
+### Capítulos decimales (lector v2)
+
+El lector conserva `Capítulo 000` como 0 y `Capítulo 014.5` como 14.5. El catálogo SQLite y los metadatos vectoriales conservan números decimales sin migración SQL. Los filtros globales de la CLI admiten decimales. En manifiestos de rango entero se exigen todos los capítulos enteros declarados; se permiten extras decimales dentro de los límites, pero no fuera de ellos. Los patrones personalizados deben capturar también la parte decimal.
+
+Para TBATE, inspecciona primero el volumen 1. Si confirmas que la numeración es global, declara `"numeracion_global": true` en el registro correspondiente del manifiesto. No se infiere para otros volúmenes. `--hasta-capitulo 14` excluye 14.5. El cambio de versión del lector provoca reindexación incremental al ejecutar `actualizar` o `indexar`, incluso para archivos previamente válidos. No borres las bases de datos. Portadas, índices y encabezados decorativos no se limpian automáticamente en este parche.

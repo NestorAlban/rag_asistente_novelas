@@ -6,11 +6,13 @@ from statistics import mean
 
 def score(hits, expected):
 	if not expected: return None,None
-	matched=set(); first=0
+	matched=set()
+	first=0
 	for rank,hit in enumerate(hits,1):
 		for i,ref in enumerate(expected):
 			if all(hit['metadata'].get(k)==v for k,v in ref.items()):
-				matched.add(i); first=first or rank
+				matched.add(i)
+				first=first or rank
 	return len(matched)/len(expected), 1/first if first else 0
 
 

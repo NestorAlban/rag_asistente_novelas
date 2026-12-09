@@ -2,21 +2,12 @@
 	"version": "0.2.0",
 	"configurations": [
 		{
-			"name": "00: CLI personalizado",
+			"name": "Test 01: Registrar",
 			"type": "debugpy",
 			"request": "launch",
-			"program": "${workspaceFolder}/cli.py",
 			"cwd": "${workspaceFolder}",
 			"console": "integratedTerminal",
-			"args": "${command:pickArgs}"
-		},
-		{
-			"name": "01: Registrar",
-			"type": "debugpy",
-			"request": "launch",
-			"program": "${workspaceFolder}/cli.py",
-			"cwd": "${workspaceFolder}",
-			"console": "integratedTerminal",
+			"justMyCode": true,
 			"args": [
 				"registrar",
 				"--id",
@@ -25,55 +16,459 @@
 				"\"Historia de prueba\"",
 				"--carpeta",
 				"examples/demo"
-			]
+			],
+			"program": "${workspaceFolder}/cli.py"
 		},
 		{
-			"name": "02: Inspeccionar",
+			"name": "Test 02: Inspeccionar",
 			"type": "debugpy",
 			"request": "launch",
-			"program": "${workspaceFolder}/cli.py",
 			"cwd": "${workspaceFolder}",
 			"console": "integratedTerminal",
-			"args": ["inspeccionar", "--novela", "demo"]
+			"justMyCode": true,
+			"args": ["inspeccionar", "--novela", "demo"],
+			"program": "${workspaceFolder}/cli.py"
 		},
 		{
-			"name": "03: Indexar",
+			"name": "Test 03: Indexar",
 			"type": "debugpy",
 			"request": "launch",
-			"program": "${workspaceFolder}/cli.py",
 			"cwd": "${workspaceFolder}",
 			"console": "integratedTerminal",
-			"args": ["indexar", "--novela", "demo"]
+			"justMyCode": true,
+			"args": ["indexar", "--novela", "demo"],
+			"program": "${workspaceFolder}/cli.py"
 		},
 		{
-			"name": "04: Preguntar",
+			"name": "Test 04: Preguntar",
 			"type": "debugpy",
 			"request": "launch",
-			"program": "${workspaceFolder}/cli.py",
 			"cwd": "${workspaceFolder}",
 			"console": "integratedTerminal",
+			"justMyCode": true,
 			"args": [
 				"preguntar",
 				"--novela",
 				"demo",
 				"--texto",
 				"\"¿Quién vendió la brújula?\""
-			]
+			],
+			"program": "${workspaceFolder}/cli.py"
 		},
 		{
-			"name": "05: Evaluar",
+			"name": "Test 05: Evaluar",
 			"type": "debugpy",
 			"request": "launch",
-			"program": "${workspaceFolder}/cli.py",
 			"cwd": "${workspaceFolder}",
 			"console": "integratedTerminal",
+			"justMyCode": true,
 			"args": [
 				"evaluar",
 				"--novela",
 				"demo",
 				"--archivo",
 				"tests/preguntas.json"
-			]
+			],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "00: CLI personalizado",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": "${command:pickArgs}",
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "01: Registrar",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": [
+				"registrar",
+				"--id",
+				"${input:novela}",
+				"--nombre",
+				"${input:nombre}",
+				"--carpeta",
+				"${input:carpeta}",
+				"--idioma",
+				"${input:idioma}"
+			],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "02: Listar novelas",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": ["novelas"],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "03: Generar manifiesto",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": [
+				"preparar-manifest",
+				"--novela",
+				"${input:novela}",
+				"--modo",
+				"${input:modo}"
+			],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "04: Inspeccionar novela",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": ["inspeccionar", "--novela", "${input:novela}"],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "05: Inspeccionar archivo",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": [
+				"inspeccionar",
+				"--novela",
+				"${input:novela}",
+				"--archivo",
+				"${input:archivo}"
+			],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "06: Indexar novela",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": ["indexar", "--novela", "${input:novela}"],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "07: Indexar archivo",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": [
+				"indexar",
+				"--novela",
+				"${input:novela}",
+				"--archivo",
+				"${input:archivo}"
+			],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "08: Actualizar novela",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": ["actualizar", "--novela", "${input:novela}"],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "09: Estado",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": ["estado", "--novela", "${input:novela}"],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "10: Documentos",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": ["documentos", "--novela", "${input:novela}"],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "11: Diagnosticar",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": ["diagnosticar", "--novela", "${input:novela}"],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "12: Buscar",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": [
+				"buscar",
+				"--novela",
+				"${input:novela}",
+				"--texto",
+				"${input:pregunta}",
+				"--top-k",
+				"${input:topK}"
+			],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "13: Preguntar",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": [
+				"preguntar",
+				"--novela",
+				"${input:novela}",
+				"--texto",
+				"${input:pregunta}",
+				"--top-k",
+				"${input:topK}",
+				"--modelo",
+				"${input:modelo}"
+			],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "14: Preguntar por volumen",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": [
+				"preguntar",
+				"--novela",
+				"${input:novela}",
+				"--volumen",
+				"${input:volumen}",
+				"--texto",
+				"${input:pregunta}"
+			],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "15: Preguntar por rango",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": [
+				"preguntar",
+				"--novela",
+				"${input:novela}",
+				"--capitulo-desde",
+				"${input:desde}",
+				"--capitulo-hasta",
+				"${input:hasta}",
+				"--texto",
+				"${input:pregunta}"
+			],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "16: Preguntar sin spoilers",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": [
+				"preguntar",
+				"--novela",
+				"${input:novela}",
+				"--hasta-capitulo",
+				"${input:hasta}",
+				"--texto",
+				"${input:pregunta}"
+			],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "17: Comparar novelas",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": [
+				"preguntar",
+				"--novelas",
+				"${input:novela}",
+				"${input:novela2}",
+				"--texto",
+				"${input:pregunta}"
+			],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "18: Chat",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": ["chat", "--novela", "${input:novela}"],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "19: Evaluar",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": [
+				"evaluar",
+				"--novela",
+				"${input:novela}",
+				"--archivo",
+				"${input:evaluacion}"
+			],
+			"program": "${workspaceFolder}/cli.py"
+		},
+		{
+			"name": "20: Pruebas unitarias",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": ["discover", "-s", "tests", "-v"],
+			"module": "unittest"
+		},
+		{
+			"name": "21: Reindexar archivo (forzado)",
+			"type": "debugpy",
+			"request": "launch",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			"args": [
+				"indexar",
+				"--novela",
+				"${input:novela}",
+				"--archivo",
+				"${input:archivo}",
+				"--forzar"
+			],
+			"program": "${workspaceFolder}/cli.py"
+		}
+	],
+	"inputs": [
+		{
+			"id": "novela",
+			"type": "promptString",
+			"description": "ID de novela",
+			"default": "demo"
+		},
+		{
+			"id": "pregunta",
+			"type": "promptString",
+			"description": "Pregunta o búsqueda",
+			"default": "¿Quién vendió la brújula?"
+		},
+		{
+			"id": "archivo",
+			"type": "promptString",
+			"description": "Ruta al archivo desde raíz",
+			"default": "examples/demo/historia.txt"
+		},
+		{
+			"id": "topK",
+			"type": "promptString",
+			"description": "Fragmentos por novela",
+			"default": "5"
+		},
+		{
+			"id": "modelo",
+			"type": "promptString",
+			"description": "Modelo generativo Ollama",
+			"default": "gemma3:12b"
+		},
+		{
+			"id": "volumen",
+			"type": "promptString",
+			"description": "Número de volumen (admite 12.5)",
+			"default": "1"
+		},
+		{
+			"id": "hasta",
+			"type": "promptString",
+			"description": "Último capítulo global",
+			"default": "100"
+		},
+		{
+			"id": "desde",
+			"type": "promptString",
+			"description": "Primer capítulo global",
+			"default": "1"
+		},
+		{
+			"id": "novela2",
+			"type": "promptString",
+			"description": "ID de segunda novela",
+			"default": "tbate"
+		},
+		{
+			"id": "modo",
+			"type": "pickString",
+			"description": "Formato de nombres",
+			"default": "volumen",
+			"options": ["volumen", "rango"]
+		},
+		{
+			"id": "evaluacion",
+			"type": "promptString",
+			"description": "Archivo JSON de evaluación",
+			"default": "tests/preguntas.json"
+		},
+		{
+			"id": "nombre",
+			"type": "promptString",
+			"description": "Nombre de novela",
+			"default": "Historia de prueba"
+		},
+		{
+			"id": "carpeta",
+			"type": "promptString",
+			"description": "Carpeta de documentos",
+			"default": "examples/demo"
+		},
+		{
+			"id": "idioma",
+			"type": "promptString",
+			"description": "Idioma de documentos",
+			"default": "es"
 		}
 	]
 }

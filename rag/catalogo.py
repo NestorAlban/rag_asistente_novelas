@@ -1,8 +1,10 @@
 """Registro de novelas y manifiestos explícitos de archivos."""
 import json
+import math
 import re
 from pathlib import Path
 from . import config
+from .numeracion import chapter_number
 
 
 def register(db, ident, name, folder, language):
@@ -41,7 +43,15 @@ def specs(folder, manifest=None, single=None):
 		if rel in seen:
 			raise ValueError(f'Ruta duplicada: {rel}')
 		seen.add(rel)
-		for key in ('volumen','capitulo','capitulo_desde','capitulo_hasta','offset_capitulo'):
+		if 'volumen' in spec:
+			v = spec['volumen']
+			if type(v) not in (int, float) or not math.isfinite(v) or v <= 0:
+				raise ValueError(f'Volumen debe ser numérico positivo: {rel}')
+		if 'capitulo' in spec:
+			if type(spec['capitulo']) not in (int, float):
+				raise ValueError(f'capitulo debe ser numérico: {rel}')
+			spec = {**spec, 'capitulo': chapter_number(spec['capitulo'])}
+		for key in ('capitulo_desde','capitulo_hasta','offset_capitulo'):
 			if key in spec and type(spec[key]) is not int:
 				raise ValueError(f'{key} debe ser entero: {rel}')
 		if ('capitulo_desde' in spec) != ('capitulo_hasta' in spec) or ('capitulo_desde' in spec and (spec['capitulo_desde'] > spec['capitulo_hasta'] or 'capitulo' in spec)):

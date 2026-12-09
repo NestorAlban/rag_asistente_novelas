@@ -1,0 +1,52 @@
+{
+  "archivos": [
+    {
+      "ruta": "capitulos_001_100.txt",
+      "capitulo_desde": 1,
+      "capitulo_hasta": 100,
+      "numeracion_global": true
+    },
+    {
+      "ruta": "capitulos_101_200.txt",
+      "capitulo_desde": 101,
+      "capitulo_hasta": 200,
+      "numeracion_global": true
+    },
+    {
+      "ruta": "capitulos_201_300.txt",
+      "capitulo_desde": 201,
+      "capitulo_hasta": 300,
+      "numeracion_global": true
+    },
+    {
+      "ruta": "capitulos_301_400.txt",
+      "capitulo_desde": 301,
+      "capitulo_hasta": 400,
+      "numeracion_global": true
+    },
+    {
+      "ruta": "capitulos_401_500.txt",
+      "capitulo_desde": 401,
+      "capitulo_hasta": 500,
+      "numeracion_global": true
+    },
+    {
+      "ruta": "capitulos_501_600.txt",
+      "capitulo_desde": 501,
+      "capitulo_hasta": 600,
+      "numeracion_global": true
+    },
+    {
+      "ruta": "capitulos_601_700.txt",
+      "capitulo_desde": 601,
+      "capitulo_hasta": 700,
+      "numeracion_global": true
+    },
+    {
+      "ruta": "capitulos_701_800.txt",
+      "capitulo_desde": 701,
+      "capitulo_hasta": 800,
+      "numeracion_global": true
+    }
+  ]
+}

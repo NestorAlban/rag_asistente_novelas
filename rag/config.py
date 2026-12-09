@@ -19,9 +19,9 @@ NUM_CTX = 8192
 NUM_PREDICT = 768
 # Presupuesto aproximado en caracteres UTF-8; no equivale a tokens exactos.
 CONTEXT_BYTES = 16000
-TEMPERATURE = 0.1
-PARSER_VERSION = 1
-CHAPTER_PATTERN = r'^\s*(?:cap[ií]tulo|chapter)\s+(\d+)\b[^\n]*$'
+TEMPERATURE = 0.0
+PARSER_VERSION = 2
+CHAPTER_PATTERN = r'^\s*(?:cap[ií]tulo|chapter)\s+(\d+(?:[.,]\d+)?)(?!\d|[.,]\d)\b[^\n]*$'
 
 
 def fingerprint(spec, digest):
