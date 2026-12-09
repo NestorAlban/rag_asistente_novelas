@@ -4,4 +4,10 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .env
-data/resultados.jsonl
+
+data/catalogo.db*
+data/vector_db/
+data/documentos/*
+!data/documentos/.gitkeep
+data/resultados/*
+!data/resultados/.gitkeep

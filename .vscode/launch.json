@@ -1,0 +1,79 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "00: CLI personalizado",
+			"type": "debugpy",
+			"request": "launch",
+			"program": "${workspaceFolder}/cli.py",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"args": "${command:pickArgs}"
+		},
+		{
+			"name": "01: Registrar",
+			"type": "debugpy",
+			"request": "launch",
+			"program": "${workspaceFolder}/cli.py",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"args": [
+				"registrar",
+				"--id",
+				"demo",
+				"--nombre",
+				"\"Historia de prueba\"",
+				"--carpeta",
+				"examples/demo"
+			]
+		},
+		{
+			"name": "02: Inspeccionar",
+			"type": "debugpy",
+			"request": "launch",
+			"program": "${workspaceFolder}/cli.py",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"args": ["inspeccionar", "--novela", "demo"]
+		},
+		{
+			"name": "03: Indexar",
+			"type": "debugpy",
+			"request": "launch",
+			"program": "${workspaceFolder}/cli.py",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"args": ["indexar", "--novela", "demo"]
+		},
+		{
+			"name": "04: Preguntar",
+			"type": "debugpy",
+			"request": "launch",
+			"program": "${workspaceFolder}/cli.py",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"args": [
+				"preguntar",
+				"--novela",
+				"demo",
+				"--texto",
+				"\"¿Quién vendió la brújula?\""
+			]
+		},
+		{
+			"name": "05: Evaluar",
+			"type": "debugpy",
+			"request": "launch",
+			"program": "${workspaceFolder}/cli.py",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"args": [
+				"evaluar",
+				"--novela",
+				"demo",
+				"--archivo",
+				"tests/preguntas.json"
+			]
+		}
+	]
+}
